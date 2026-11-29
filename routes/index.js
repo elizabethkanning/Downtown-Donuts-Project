@@ -9,7 +9,7 @@ router.get('/', function(req, res, next){
         console.error('Error fetching comments:', err);
         return res.status(500).send('Error fetching comments');
       }
-      res.render('index', { title: 'My Simple TODO', todos: results }); //this line definitely needs attention 
+      res.render('index', { title: 'Comments', comments: results }); //this line definitely needs attention 
     });
   } catch (error) {
     console.error('Error fetching items:', error);
@@ -26,7 +26,7 @@ router.post('/create', function (req, res, next) {
           console.error('Error adding comment:', err);
           return res.status(500).send('Error adding comment');
         }
-        console.log('comment added successfully:', results);
+        console.log('Comment added successfully:', results);
         // Redirect to the home page after adding
         res.redirect('/');
       });
