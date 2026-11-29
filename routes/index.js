@@ -1,15 +1,20 @@
 var express = require('express');
 var router = express.Router();
 
+router.get('/index', (req, res) => res.render('index'));
+router.get('/about', (req, res) => res.render('about'));
+router.get('/menu', (req, res) => res.render('menu'));
+//app.get('/comments', (req, res) => res.render('comments'));
+
 /* GET home page. needs to be updated so that it is comments page*/
-router.get('/', function(req, res, next){
+router.get('/comments', function(req, res, next){
   try {
     req.db.query('SELECT * FROM comments;', (err, results) => {
       if (err) {
         console.error('Error fetching comments:', err);
         return res.status(500).send('Error fetching comments');
       }
-      res.render('index', { title: 'Comments', comments: results }); //this line definitely needs attention 
+      res.render('comments', { title: 'Comments', comments: results }); //this line definitely needs attention 
     });
   } catch (error) {
     console.error('Error fetching items:', error);
@@ -21,14 +26,14 @@ router.get('/', function(req, res, next){
 router.post('/create', function (req, res, next) {
     const { title, rating, comment, firstName } = req.body;
     try {
-      req.db.query('INSERT INTO comments VALUES (?);', [title, rating, comment, firstName], (err, results) => {
+      req.db.query('INSERT INTO comments (title, rating, comment, firstName) VALUES (?, ?, ?, ?);', [title, rating, comment, firstName], (err, results) => {
         if (err) {
           console.error('Error adding comment:', err);
           return res.status(500).send('Error adding comment');
         }
         console.log('Comment added successfully:', results);
         // Redirect to the home page after adding
-        res.redirect('/');
+        res.redirect('/comments');
       });
     } catch (error) {
       console.error('Error adding comment:', error);

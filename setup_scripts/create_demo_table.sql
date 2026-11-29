@@ -5,8 +5,8 @@ USE cs208demo;
 CREATE TABLE IF NOT EXISTS comments (
     id INT AUTO_INCREMENT PRIMARY KEY,
     title VARCHAR(225),
-    rating NUMBER NOT NULL,
+    rating INT NOT NULL,
     comment VARCHAR(255) NOT NULL,
-    firstName VARCHAR(255) NOT NULL,
+    firstName VARCHAR(255) NOT NULL
     
 );
