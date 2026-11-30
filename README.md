@@ -130,7 +130,18 @@ Follow these steps to delete your Codespace:
 
 ## Edge Cases
 
+Have I addressed?
+-timezone
+-user cannot edit or delete comments and neither can the website owner without altering the database directly
+-entering blank things on the form- this addresssed in the form by havign the required attribute and it is also addressed in the db by having not null. 
+-error messages need to be fancier I think.
+-mobile friendly
+-assessiblity
+
+
 ## Challenges and Learnings
+
+I had to try a few different methods to get the timestamp formatted the way I wanted it. I learned that if I adjusted the formatting in a js file, then it would cause a reference error because the pug has already rendered before the browser can see the <script> and execute the javascript. The simple solution was to include the javascript directly in the pug file. If I have more time, I think it would be better to change this in the routes so that the date is already formatted when the pug is rendered. I also left it formatted in my local timezone, but I think that if someone used this app in a different part of the world, I would like for it to format in their local timezone, not US/Boise. I have decided not to worry about this for now because I assume Downtown Donuts is mostly interested in local visitors.
 
 ## Citations
 
