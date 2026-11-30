@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS comments (
     id INT AUTO_INCREMENT PRIMARY KEY,
     title VARCHAR(225),
     rating INT NOT NULL,
-    comment VARCHAR(255) NOT NULL,
-    firstName VARCHAR(255) NOT NULL
-    
+    comment VARCHAR(1000) NOT NULL,
+    firstName VARCHAR(255) NOT NULL,
+    postedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );

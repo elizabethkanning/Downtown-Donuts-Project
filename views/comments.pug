@@ -6,16 +6,27 @@ block header
 block content
   h2 Here is what our customers have to say about Downtown Donuts:
   each val in comments
-    h5
+    h4
       span= val.title + ' - ' + val.rating + ' '
       if val.rating === 1
         span star
       else
         span stars
     p= val.comment
+    -
+      const dbTimestamp = val.postedAt;
+      const date = new Date(dbTimestamp);
+      const localDateTime = date.toLocaleString("en-US", {
+        month: "long",
+        day: "numeric",
+        year: "numeric",
+        hour: "numeric",
+        minute: "2-digit"
+      });
     p
       span= '- ' + val.firstName
-
+    p
+      span.italic= localDateTime
   hr
   h2 Add a comment
   form(method='POST' action='/create')
@@ -25,5 +36,5 @@ block content
     input(type='text', name='title', id='title', required)
     label(for='rating') Rating:
     input(type='number', min='0', max='5', name='rating' id='rating', required)
-    input(type='textarea', rows='10', columns='250', name='comment', id='comment', val='Type comments here', required)
+    input(type='textarea', rows='10', columns='250', name='comment', id='comment', placeholder='Type comments here', required)
     button(type='submit') Post your comment

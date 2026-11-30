@@ -28,25 +28,6 @@ Use the following for questions that the script asks:
 - Remove test database and access to it? [Y/n] Y
 - Reload privilege tables now? [Y/n] Y
 
-Test to make sure the db is running:
-
-```bash
-sudo service mariadb status
-```
-
-You should see something similar to what is shown below.
-```
-* /usr/bin/mariadb-admin  Ver 10.0 Distrib 10.11.13-MariaDB, for debian-linux-gnu on x86_64
-Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
-
-Server version          10.11.13-MariaDB-0ubuntu0.24.04.1
-Protocol version        10
-Connection              Localhost via UNIX socket
-UNIX socket             /run/mysqld/mysqld.sock
-Uptime:                 10 min 23 sec
-
-Threads: 1  Questions: 90  Slow queries: 0  Opens: 33  Open tables: 26  Queries per second avg: 0.144
-```
 
 Create the initial tables:
 
@@ -57,28 +38,13 @@ sudo mysql -u root -p < ./setup_scripts/create_demo_table.sql
 Refer to the create_demo_table.sql file for details about the table and its fields.
 
 
-Check to make sure the tables were created correctly
+Optional: Check to make sure the tables were created correctly
 ```bash
 mysql -u root -p -e 'show databases;'
 ```
 
-```
-Enter password:
-+--------------------+
-| Database           |
-+--------------------+
-| cs208demo          |
-| information_schema |
-| mysql              |
-| performance_schema |
-| sys                |
-+--------------------+
-```
-
 
 # Node.js Setup
-
-To get debugging, run the command below in a [debug terminal](https://code.visualstudio.com/docs/nodejs/nodejs-debugging#_javascript-debug-terminal) instead of a regular terminal.
 
 Run the following commands to set up the project:
 
