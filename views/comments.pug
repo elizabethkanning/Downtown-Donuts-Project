@@ -1,12 +1,9 @@
 extends layout
 
-block content 
+block header 
   h1 Comments
-  nav 
-    a(href='/') Home
-    a(href='/about') About 
-    a(href='/menu') Menu
-    a(href='/comments') Comments
+
+block content
   h2 Here is what our customers have to say about Downtown Donuts:
   each val in comments
     h5
@@ -18,7 +15,6 @@ block content
     p= val.comment
     p
       span= '- ' + val.firstName
-
 
   hr
   h2 Add a comment

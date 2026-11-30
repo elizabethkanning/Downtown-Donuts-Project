@@ -1,12 +1,12 @@
 var express = require('express');
 var router = express.Router();
 
+/* I think I need to update these ones so they look like the other ones with all the error catching and such*/
 router.get('/', (req, res) => res.render('index'));
 router.get('/about', (req, res) => res.render('about'));
 router.get('/menu', (req, res) => res.render('menu'));
-//app.get('/comments', (req, res) => res.render('comments'));
 
-/* GET home page. needs to be updated so that it is comments page*/
+/* GET comments page*/
 router.get('/comments', function(req, res, next){
   try {
     req.db.query('SELECT * FROM comments;', (err, results) => {
@@ -14,7 +14,7 @@ router.get('/comments', function(req, res, next){
         console.error('Error fetching comments:', err);
         return res.status(500).send('Error fetching comments');
       }
-      res.render('comments', { title: 'Comments', comments: results }); //this line definitely needs attention 
+      res.render('comments', { title: 'Comments', comments: results }); //this line definitely needs attention or maybe its okay now
     });
   } catch (error) {
     console.error('Error fetching items:', error);
@@ -22,7 +22,7 @@ router.get('/comments', function(req, res, next){
   }
 });
 
-/* update this so it posts new comment. also needs to take title, rating, comment, name. can probably add all values at the same time but need to check syntax*/
+/* Adds title, rating, comment and name to the comments page*/
 router.post('/create', function (req, res, next) {
     const { title, rating, comment, firstName } = req.body;
     try {
@@ -32,7 +32,7 @@ router.post('/create', function (req, res, next) {
           return res.status(500).send('Error adding comment');
         }
         console.log('Comment added successfully:', results);
-        // Redirect to the home page after adding
+        // Redirect to the comments page after adding
         res.redirect('/comments');
       });
     } catch (error) {

@@ -4,4 +4,29 @@ html
     title= title
     link(rel='stylesheet', href='/stylesheets/style.css')
   body
+    block header
+      header
+        h1 Default header
+    a(href='/')
+      img(
+        src='/images/PrimaryLogoDark.png'
+        alt='Downtown Donuts Logo on dark background'
+        height='60px'
+        witdh='auto')
+    .nav
+      nav 
+        a(href='/') Home
+        a(href='/about') About 
+        a(href='/menu') Menu
+        a(href='/comments') Comments
+
     block content
+    footer
+      hr
+      p Downtown Donuts | 123 Main St. Downtown | (555) 867-5309
+      p Order Online
+        .links
+          a(href='https://www.doordash.com', target='blank') DoorDash
+          a(href='https://www.ubereats.com', target='blank') UberEats
+          a(href='https://www.grubhub.com/', target='blank') GrubHub
+
