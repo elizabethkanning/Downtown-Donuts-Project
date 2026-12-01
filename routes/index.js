@@ -25,19 +25,29 @@ router.get('/comments', function(req, res, next){
 /* Adds title, rating, comment and name to the comments page*/
 router.post('/create', function (req, res, next) {
     const { title, rating, comment, firstName } = req.body;
-    try {
-      req.db.query('INSERT INTO comments (title, rating, comment, firstName) VALUES (?, ?, ?, ?);', [title, rating, comment, firstName], (err, results) => {
-        if (err) {
-          console.error('Error adding comment:', err);
-          return res.status(500).send('Error adding comment');
-        }
-        console.log('Comment added successfully:', results);
-        // Redirect to the comments page after adding
-        res.redirect('/comments');
-      });
-    } catch (error) {
-      console.error('Error adding comment:', error);
-      res.status(500).send('Error adding comment');
+    if (title.trim() === '' || firstName.trim() === '' || comment.trim() === '') {
+      res.send(`
+        <script>
+          alert("Please enter text!");
+          window.location.href = "/comments";
+        </script>
+      `);
+    } 
+    else {
+      try {
+        req.db.query('INSERT INTO comments (title, rating, comment, firstName) VALUES (?, ?, ?, ?);', [title, rating, comment, firstName], (err, results) => {
+          if (err) {
+            console.error('Error adding comment:', err);
+            return res.status(500).send('Error adding comment');
+          }
+          console.log('Comment added successfully:', results);
+          // Redirect to the comments page after adding
+          res.redirect('/comments');
+        });
+      } catch (error) {
+        console.error('Error adding comment:', error);
+        res.status(500).send('Error adding comment');
+      }
     }
 });
 
