@@ -1,8 +1,9 @@
-body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+#comments-list {
+  list-style: none;
+  padding: 0;
 }
 
-a {
-  color: #00B7FF;
+.comment-item {
+  border-bottom: 1px solid #ddd;
+  padding: 1rem 0;
 }

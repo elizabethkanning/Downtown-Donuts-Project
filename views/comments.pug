@@ -5,29 +5,35 @@ block header
 
 block content
   h2 Here is what our customers have to say about Downtown Donuts:
-  each val in comments
-    h4
-      span= val.title + ' - ' + val.rating + ' '
-      if val.rating === 1
-        span star
-      else
-        span stars
-    p= val.comment
-    -
-      const dbTimestamp = val.postedAt;
-      const date = new Date(dbTimestamp);
-      const localDateTime = date.toLocaleString("en-US", {
-        month: "long",
-        day: "numeric",
-        year: "numeric",
-        hour: "numeric",
-        minute: "2-digit",
-        timeZone: "America/Boise"
-      });
-    p
-      span= '- ' + val.firstName.trim()
-    p
-      span.italic= localDateTime
+  ul#comments-list
+    each val in comments
+      li.comment-item
+        h4
+          span= val.title + ' - ' + val.rating + ' '
+          if val.rating === 1
+            span star
+          else
+            span stars
+        p= val.comment
+        -
+          const date = new Date(val.postedAt);
+          const localDateTime = date.toLocaleString("en-US", {
+            month: "long",
+            day: "numeric",
+            year: "numeric",
+            hour: "numeric",
+            minute: "2-digit",
+            timeZone: "America/Boise"
+          });
+        p
+          span= '- ' + val.firstName.trim()
+        p
+          span.italic= localDateTime
+
+  //- Copied as part of my great pagination journey
+  if hasMore
+    button#load-more-btn(type="button") Load more comments
+
   hr
   h2 Add a comment
   form(method='POST' action='/create')
@@ -37,5 +43,7 @@ block content
     input(type='text', name='title', id='title', required)
     label(for='rating') Rating:
     input(type='number', min='0', max='5', name='rating' id='rating', required)
-    input(type='textarea', rows='10', columns='250', name='comment', id='comment', placeholder='Type comments here', required)
+    textarea(rows='10', cols='50', name='comment', id='comment', placeholder='Type comments here', required)
     button(type='submit') Post your comment
+
+  script(src="/javascripts/comments.js" defer)

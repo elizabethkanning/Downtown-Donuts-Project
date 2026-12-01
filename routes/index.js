@@ -7,20 +7,20 @@ router.get('/about', (req, res) => res.render('about'));
 router.get('/menu', (req, res) => res.render('menu'));
 
 /* GET comments page*/
-router.get('/comments', function(req, res, next){
-  try {
-    req.db.query('SELECT * FROM comments;', (err, results) => {
-      if (err) {
-        console.error('Error fetching comments:', err);
-        return res.status(500).send('Error fetching comments');
-      }
-      res.render('comments', { title: 'Comments', comments: results }); //this line definitely needs attention or maybe its okay now
-    });
-  } catch (error) {
-    console.error('Error fetching items:', error);
-    res.status(500).send('Error fetching items');
-  }
-});
+// router.get('/comments', function(req, res, next){
+//   try {
+//     req.db.query('SELECT * FROM comments;', (err, results) => {
+//       if (err) {
+//         console.error('Error fetching comments:', err);
+//         return res.status(500).send('Error fetching comments');
+//       }
+//       res.render('comments', { title: 'Comments', comments: results }); //this line definitely needs attention or maybe its okay now
+//     });
+//   } catch (error) {
+//     console.error('Error fetching items:', error);
+//     res.status(500).send('Error fetching items');
+//   }
+// });
 
 /* Adds title, rating, comment and name to the comments page*/
 router.post('/create', function (req, res, next) {
@@ -50,6 +50,40 @@ router.post('/create', function (req, res, next) {
       }
     }
 });
+
+/* GET comments page (initial 10 comments)- copied from Gemini */
+router.get('/comments', function(req, res, next) {
+  req.db.query('SELECT * FROM comments ORDER BY postedAt DESC LIMIT 11 OFFSET 0;', (err, results) => {
+    if (err) {
+      console.error('Error fetching comments:', err);
+      return res.status(500).send('Error fetching comments');
+    }
+
+    res.render('comments', {
+      title: 'Comments',
+      comments: results.slice(0, 10),
+      hasMore: results.length > 10
+    });
+  });
+});
+
+/* GET next 10 comments as JSON - copied from Gemini*/
+router.get('/api/comments', function(req, res, next) {
+  const offset = parseInt(req.query.offset, 10) || 0;
+
+  req.db.query('SELECT * FROM comments ORDER BY postedAt DESC LIMIT 11 OFFSET ?;', [offset], (err, results) => {
+    if (err) {
+      console.error('Error fetching more comments:', err);
+      return res.status(500).json({ error: 'Error fetching comments' });
+    }
+
+    res.json({
+      comments: results.slice(0, 10),
+      hasMore: results.length > 10
+    });
+  });
+});
+
 
 // router.post('/delete', function (req, res, next) {
 //     const { id } = req.body;
