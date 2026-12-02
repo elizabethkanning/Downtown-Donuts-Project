@@ -32,6 +32,10 @@ header {
   flex-direction: column;
 }
 
+.container {
+  display: flex;
+}
+
 
 nav {
   display: flex;
@@ -64,3 +68,4 @@ hr {
   border-bottom: 1px solid #ddd;
   padding: 1rem 0;
 }
+

@@ -1,9 +1,7 @@
 extends layout
 
-block header 
-  h1 Comments
-
 block content
+  h1 Comments
   h2 Here is what our customers have to say about Downtown Donuts:
   ul#comments-list
     each val in comments
@@ -34,7 +32,7 @@ block content
   if hasMore
     button#load-more-btn(type="button") Load more comments
 
-  hr
+block aside
   h2 Add a comment
   form(method='POST' action='/create')
     label(for='firstName') First name:

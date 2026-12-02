@@ -18,13 +18,17 @@ html
         span Open Daily
         span Mon-Fri 6am-6pm 
         span Sat-Sun 7am-4pm
-    nav 
-        a(href='/') Home
-        a(href='/about') About 
-        a(href='/menu') Menu
-        a(href='/comments') Comments
-
-    block content
+    .container
+      nav
+          a(href='/') Home
+          a(href='/about') About 
+          a(href='/menu') Menu
+          a(href='/comments') Comments
+      main
+        block content
+      aside
+        block aside
+    
     footer
       hr
       p Downtown Donuts | 123 Main St. Downtown | (555) 867-5309
