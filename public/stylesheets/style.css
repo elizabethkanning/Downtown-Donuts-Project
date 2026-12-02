@@ -1,3 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Italianno&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+body {
+  font-family: 'Montserrat';
+  color: #10291D;
+  background-color: #F7F7F7;
+}
+
+header {
+  display: flex;
+  font-family: 'Italianno';
+  color: #F7C64A;
+  background-color: #10291D;
+  text-align: center;
+  font-size: 2rem;
+}
+
+#centered {
+  flex-basis: 90%;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  width: 10%
+}
+
+hr {
+  color: #F7C64A;
+}
+
+
+#nav-list {
+  
+}
+
+.nav-item {
+  border:#F7C64A 2px solid;
+  border-radius: 5px;
+  padding: 10px;
+  text-decoration: none;
+}
+
 #comments-list {
   list-style: none;
   padding: 0;

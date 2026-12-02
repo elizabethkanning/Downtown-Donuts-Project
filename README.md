@@ -155,8 +155,13 @@ I had to try a few different methods to get the timestamp formatted the way I wa
 ## Citations
 
 Not 100% sure how to cite
--used google gemini for pagination
+-used google gemini for pagination.
 
 - Running the example project is documented [here](docs/example_project.md)
 - An example README is provided [here](docs/README_example.md)
+
+## To do
+-add classes and such in the pug files
+-make the styling cute
+-mobile friendly
 
