@@ -5,17 +5,20 @@ html
     link(rel='stylesheet', href='/stylesheets/style.css')
     //- script(src='/javascripts/test.js' defer)
   body
-    block header
-      header
-        h1 Default header
-    a(href='/')
-      img(
-        src='/images/PrimaryLogoDark.png'
-        alt='Downtown Donuts Logo on dark background'
-        height='60px'
-        witdh='auto')
-    .nav
-      nav 
+    header
+      a(href='/')
+        img#left(
+          src='/images/PrimaryLogoDark.png'
+          alt='Downtown Donuts Logo on dark background'
+          height='100px'
+          width='auto'
+          min-height='10px')
+      h1#center Downtown Donuts 
+      p#right 
+        span Open Daily
+        span Mon-Fri 6am-6pm 
+        span Sat-Sun 7am-4pm
+    nav 
         a(href='/') Home
         a(href='/about') About 
         a(href='/menu') Menu

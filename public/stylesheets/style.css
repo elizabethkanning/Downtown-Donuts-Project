@@ -9,16 +9,29 @@ body {
 
 header {
   display: flex;
-  font-family: 'Italianno';
+  font-family: 'Montserrat';
   color: #F7C64A;
   background-color: #10291D;
   text-align: center;
-  font-size: 2rem;
+  justify-content: space-between;
+  padding-inline: 2%;
+  padding-block: 1%;
 }
 
-#centered {
-  flex-basis: 90%;
+#left {
+
 }
+
+#center {
+  font-family: 'Italianno';
+  font-size: 3rem;
+}
+
+#right {
+  display: flex;
+  flex-direction: column;
+}
+
 
 nav {
   display: flex;
