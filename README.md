@@ -138,7 +138,7 @@ Have I addressed?
 -entering blank things on the form- this addresssed in the form by having the required attribute and it is also addressed in the db by having not null. 
 -error messages need to be fancier I think.
 -mobile friendly
--assessiblity
+-accessiblity
 -What happens if the server/API is unreachable? (The UI should display a friendly message, not break.)
 -What happens if a user submits a comment with only whitespace? An alert pops up telling them to enter text and then refreshes the page. This is not my ideal thing, I would prefer for the alert to pop up right next to the text box that has only whitespace and then go away once the user has typed correctly. I don't want to refresh the page or make them retype everything.
 -What happens if a user submits extremely long input (e.g., 10,000 characters)? they cant because i did a varchar limit of 1000 characters. That seemed reasonable to me.
@@ -150,7 +150,9 @@ Have I addressed?
 
 ## Challenges and Learnings
 
-I had to try a few different methods to get the timestamp formatted the way I wanted it. I learned that if I adjusted the formatting in a js file, then it would cause a reference error because the pug has already rendered before the browser can see the <script> and execute the javascript. The simple solution was to include the javascript directly in the pug file. If I have more time, I think it would be better to change this in the routes so that the date is already formatted when the pug is rendered. I also left it formatted in my local timezone, but I think that if someone used this app in a different part of the world, I would like for it to format in their local timezone, not US/Boise. I have decided not to worry about this for now because I assume Downtown Donuts is mostly interested in local visitors.
+I had to try a few different methods to get the timestamp formatted the way I wanted it. I learned that if I adjusted the formatting in a js file, then it would cause a reference error because the pug has already rendered before the browser can see the <script> and execute the javascript. The simple solution was to include the javascript directly in the pug file. If I have more time, I think it would be better to change this in the routes so that the date is already formatted when the pug is rendered. I also left it formatted in my local timezone, but I think that if someone used this app in a different part of the world, I would like for it to format in their local timezone, not US/Boise. I have decided not to worry about this for now because I assume Downtown Donuts is mostly interested in local visitors.  
+
+CSS styling was a great learning opportunity. Unfortunately, I focused on the desktop/tablet appearance and it seems to me that focusing on the mobile version first and then having a media query that readjusts everything for the desktop might be then easier way to do this.
 
 ## Citations
 
@@ -161,7 +163,5 @@ Not 100% sure how to cite
 - An example README is provided [here](docs/README_example.md)
 
 ## To do
--add classes and such in the pug files
--make the styling cute
 -mobile friendly
 

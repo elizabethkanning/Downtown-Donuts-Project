@@ -46,6 +46,7 @@ main {
   text-align: center;
   color: #F7F7F7;
   background-color: #10291D;
+  margin: 5px 20px;
 }
 
 main h1 {
@@ -115,10 +116,12 @@ button {
   border-radius: 5px;
   padding: 8px;
   font-family: 'Montserrat';
+  cursor: pointer;
+  transition: transform 0.2s ease;
 }
 
-button::hover {
-  transform: scale(1.1);
+button:hover {
+  transform: scale(1.05);
 }
 
 form {
@@ -145,6 +148,7 @@ textarea {
   border-radius: 5px;
   flex-basis: 100%;
   aspect-ratio: 2/1;
+  font-family: 'Montserrat';
 } 
 
 textarea::placeholder {
