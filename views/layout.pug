@@ -20,21 +20,15 @@ html
         span Sat-Sun 7am-4pm
     .container
       nav
-          a(href='/') Home
-          a(href='/about') About 
-          a(href='/menu') Menu
-          a(href='/comments') Comments
+          a.nav-item(href='/') Home
+          a.nav-item(href='/about') About 
+          a.nav-item(href='/menu') Menu
+          a.nav-item(href='/comments') Comments
       main
         block content
       aside
         block aside
     
     footer
-      hr
       p Downtown Donuts | 123 Main St. Downtown | (555) 867-5309
-      p Order Online
-        .links
-          a(href='https://www.doordash.com', target='blank') DoorDash
-          a(href='https://www.ubereats.com', target='blank') UberEats
-          a(href='https://www.grubhub.com/', target='blank') GrubHub
 

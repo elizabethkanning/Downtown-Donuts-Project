@@ -2,3 +2,16 @@ extends layout
 
 block content
   h1 Downtown Donuts welcomes you!
+  h4 Visit us in person at 123 Main St. Downtown 
+  p Every day is a good day for donuts and coffee at our cozy downtown location.
+  h4 Learn more about us: 
+    a(href='/about') About
+  h4 See what other customers have to say: 
+    a(href='/comments') Comments
+
+block aside
+  h4 Now available for online orders! 
+    .links
+      a(href='https://www.doordash.com', target='blank') DoorDash
+      a(href='https://www.ubereats.com', target='blank') UberEats
+      a(href='https://www.grubhub.com/', target='blank') GrubHub

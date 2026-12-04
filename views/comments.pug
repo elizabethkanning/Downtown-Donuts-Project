@@ -35,13 +35,13 @@ block content
 block aside
   h2 Add a comment
   form(method='POST' action='/create')
-    label(for='firstName') First name:
-    input(type='text', name='firstName', id='firstName', required)
-    label(for='title') Title:
+    label(for='title') Subject:
     input(type='text', name='title', id='title', required)
     label(for='rating') Rating:
     input(type='number', min='0', max='5', name='rating' id='rating', required)
-    textarea(rows='10', cols='50', name='comment', id='comment', placeholder='Type comments here', required)
-    button(type='submit') Post your comment
+    textarea(name='comment', id='comment', placeholder='Type comments here', required)
+    label(for='firstName') First name:
+    input(type='text', name='firstName', id='firstName', required)
+    button#comment-btn(type='submit') Post your comment
 
   script(src="/javascripts/comments.js" defer)

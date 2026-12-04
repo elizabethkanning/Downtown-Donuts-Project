@@ -1,10 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Italianno&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Italianno&display=swap');
 
 body {
   font-family: 'Montserrat';
   color: #10291D;
-  background-color: #F7F7F7;
+  background-color: #10291D;
 }
 
 header {
@@ -16,15 +16,17 @@ header {
   justify-content: space-between;
   padding-inline: 2%;
   padding-block: 1%;
-}
-
-#left {
-
+  border-bottom:#F7C64A 2px solid;
+  margin-bottom: 1%;
+  align-items: center;
 }
 
 #center {
-  font-family: 'Italianno';
-  font-size: 3rem;
+  font-family: "Italianno", cursive;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 5rem;
+  line-height: 0.2;
 }
 
 #right {
@@ -33,39 +35,127 @@ header {
 }
 
 .container {
-  display: flex;
+  display: grid;
+  grid-template-columns: 220px 1fr 280px;
+  align-items: start;
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
+main {
+  text-align: center;
+  color: #F7F7F7;
+  background-color: #10291D;
+}
+
+main h1 {
+  color:#F7C64A;
+}
 
 nav {
   display: flex;
   flex-direction: column;
-  width: 10%
 }
 
-hr {
+nav a {
+  color: #F7C64A;
+  background-color: #10291D;
+}
+
+main h4 a {
+  color:#F7C64A;
+}
+
+aside {
+  text-align: center;
+  border: #8C92AC 2px solid;
+  border-radius: 5px;
+  color:#F7C64A;
+  background-color: #8C92AC;
+  margin: 4px;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.links a {
+  padding: 3px;
   color: #F7C64A;
 }
 
 
-#nav-list {
-  
-}
-
 .nav-item {
-  border:#F7C64A 2px solid;
+  border-bottom:#F7C64A 2px solid;
   border-radius: 5px;
   padding: 10px;
   text-decoration: none;
 }
 
 #comments-list {
+  text-align: left;
   list-style: none;
   padding: 0;
 }
 
 .comment-item {
-  border-bottom: 1px solid #ddd;
-  padding: 1rem 0;
+  border-bottom: 1px solid #8C92AC;
+  padding: 2px;
+}
+
+.italic {
+  font-style: italic;
+  font-size: small;
+}
+
+button {
+  background-color: #F7C64A;
+  border-radius: 5px;
+  padding: 8px;
+  font-family: 'Montserrat';
+}
+
+button::hover {
+  transform: scale(1.1);
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 5px;
+  text-align: left;
+  align-items: center;
+}
+
+form label {
+  font-weight: bold;
+  padding: 10px 5px;
+}
+
+form input {
+  background-color: #F7F7F7;
+  border-radius: 5px;
+  padding: 1px;
+}
+
+textarea {
+  background-color: #F7F7F7;
+  border-radius: 5px;
+  flex-basis: 100%;
+  aspect-ratio: 2/1;
+} 
+
+textarea::placeholder {
+  font-family: 'Montserrat';
+  color: #8C92AC;
+}
+
+footer {
+  text-align: center;
+  color:#F7C64A;
+  border-top:#F7C64A 2px solid;
+  margin-top: 2%;
 }
 
