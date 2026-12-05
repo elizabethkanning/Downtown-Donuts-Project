@@ -127,8 +127,9 @@ Follow these steps to delete your Codespace:
 ## Setup Instructions
 
 ## Design Decisions
--could be nice to have page redirect with focus on newest comment? maybe not necessary since the point is not to be constantly commenting
--I think I would like to include something so that first names are capitalized if someone leaves it lower case. Something about the 
+I had the newest comment at the top of the page by ordering by id in descending order. That way if someone adds a new comment, theirs shows up at the top of the list.
+
+At the moment, the comments can only be edited or deleted using sql and the command line. I intentionally left it this way because 
 
 ## Edge Cases
 

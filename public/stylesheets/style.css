@@ -56,6 +56,7 @@ main h1 {
 nav {
   display: flex;
   flex-direction: column;
+  min-width: 150px;
 }
 
 nav a {
@@ -93,6 +94,12 @@ aside {
   border-radius: 5px;
   padding: 10px;
   text-decoration: none;
+}
+
+.menu-pages img {
+  width: 100%;
+  height: auto; 
+  border: none;
 }
 
 #comments-list {
@@ -161,5 +168,64 @@ footer {
   color:#F7C64A;
   border-top:#F7C64A 2px solid;
   margin-top: 2%;
+}
+
+@media (max-width: 992px) {
+  body {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas: 
+      'header'
+      'container'
+      'footer';
+  }
+
+  header {
+    grid-area: header;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+  }
+
+  #center {
+    font-size: 3rem;
+    display: none;
+  }
+
+  #right {
+    display: flex;
+  }
+
+  .container {
+    grid-area: container;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas: 
+      'nav'
+      'main'
+      'aside';
+  }
+
+  nav {
+    grid-area: nav;
+    display: flex;
+  }
+
+  .menu-pages img {
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+  }
+
+  main {
+    grid-area: main;
+  }
+
+  aside {
+    grid-area: aside;
+  }
+
+  footer {
+    grid-area: footer;
+  }
 }
 
