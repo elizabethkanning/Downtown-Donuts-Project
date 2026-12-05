@@ -1,6 +1,11 @@
 extends layout
 
 block content
-  h1= message
-  p Oops! Something went wrong.
-  a#error-btn(href='/') Reload home page
+  if status === 404
+    h1 Page not found
+    p Oops! We couldn't find the page you are looking for
+  else 
+    h1 Oops! Something went wrong.
+    p Our server is having a problem. Please try again.
+
+  a#error-btn(href='/') Return home
