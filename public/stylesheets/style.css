@@ -57,6 +57,8 @@ nav {
   display: flex;
   flex-direction: column;
   min-width: 150px;
+  position: sticky;
+  top: 0;
 }
 
 nav a {
@@ -75,6 +77,8 @@ aside {
   color:#F7C64A;
   background-color: #8C92AC;
   margin: 4px;
+  position: sticky;
+  top: 0;
 }
 
 .links {
@@ -224,6 +228,7 @@ footer {
   nav {
     grid-area: nav;
     display: flex;
+    position: static;
   }
 
   .menu-pages img {
@@ -238,6 +243,7 @@ footer {
 
   aside {
     grid-area: aside;
+    position: static;
   }
 
   footer {
