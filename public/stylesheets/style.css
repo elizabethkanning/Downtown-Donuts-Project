@@ -170,6 +170,22 @@ footer {
   margin-top: 2%;
 }
 
+#error-btn {
+  display: inline-block;
+  background-color: #F7C64A;
+  color:#10291D;
+  border-radius: 5px;
+  padding: 10px 20px;
+  font-family: 'Montserrat';
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  text-decoration: none
+}
+
+#error-btn:hover {
+  transform: scale(1.05);
+}
+
 @media (max-width: 992px) {
   body {
     display: grid;
