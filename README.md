@@ -43,7 +43,6 @@ Optional: Check to make sure the tables were created correctly
 mysql -u root -p -e 'show databases;'
 ```
 
-
 # Node.js Setup
 
 Run the following commands to set up the project:

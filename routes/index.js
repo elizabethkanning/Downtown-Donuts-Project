@@ -1,28 +1,13 @@
 var express = require('express');
 var router = express.Router();
 
-/* I think I need to update these ones so they look like the other ones with all the error catching and such*/
+/* GET static pages*/
 router.get('/', (req, res) => res.render('index'));
 router.get('/about', (req, res) => res.render('about'));
 router.get('/menu', (req, res) => res.render('menu'));
 
-/* GET comments page*/
-// router.get('/comments', function(req, res, next){
-//   try {
-//     req.db.query('SELECT * FROM comments;', (err, results) => {
-//       if (err) {
-//         console.error('Error fetching comments:', err);
-//         return res.status(500).send('Error fetching comments');
-//       }
-//       res.render('comments', { title: 'Comments', comments: results }); //this line definitely needs attention or maybe its okay now
-//     });
-//   } catch (error) {
-//     console.error('Error fetching items:', error);
-//     res.status(500).send('Error fetching items');
-//   }
-// });
 
-/* Adds title, rating, comment and name to the comments page*/
+/* Adds title, rating, comment and name to the comments page- script copied from Gemini in the event of user entering only whitespace*/
 router.post('/create', function (req, res, next) {
     const { title, rating, comment, firstName } = req.body;
     if (title.trim() === '' || firstName.trim() === '' || comment.trim() === '') {
@@ -38,7 +23,7 @@ router.post('/create', function (req, res, next) {
         req.db.query('INSERT INTO comments (title, rating, comment, firstName) VALUES (?, ?, ?, ?);', [title, rating, comment, firstName], (err, results) => {
           if (err) {
             console.error('Error adding comment:', err);
-            return res.status(500).send('Error adding comment');
+            return next(new Error('Error adding comment'));
           }
           console.log('Comment added successfully:', results);
           // Redirect to the comments page after adding
@@ -46,17 +31,17 @@ router.post('/create', function (req, res, next) {
         });
       } catch (error) {
         console.error('Error adding comment:', error);
-        res.status(500).send('Error adding comment');
+        return next(new Error('Error adding comment'));
       }
     }
 });
 
-/* GET comments page (initial 10 comments)- copied from Gemini */
+/* GET comments page (initial 10 comments)- copied from Gemini. Gemini also helped me connect error to error handler */
 router.get('/comments', function(req, res, next) {
   req.db.query('SELECT * FROM comments ORDER BY postedAt DESC LIMIT 11 OFFSET 0;', (err, results) => {
     if (err) {
       console.error('Error fetching comments:', err);
-      return res.status(500).send('Error fetching comments');
+      return next(new Error('Error fetching comments'));
     }
 
     res.render('comments', {
@@ -84,23 +69,5 @@ router.get('/api/comments', function(req, res, next) {
   });
 });
 
-
-// router.post('/delete', function (req, res, next) {
-//     const { id } = req.body;
-//     try {
-//       req.db.query('DELETE FROM todos WHERE id = ?;', [id], (err, results) => {
-//         if (err) {
-//           console.error('Error deleting todo:', err);
-//           return res.status(500).send('Error deleting todo');
-//         }
-//         console.log('Todo deleted successfully:', results);
-//         // Redirect to the home page after deletion
-//         res.redirect('/');
-//     });
-//     }catch (error) {
-//         console.error('Error deleting todo:', error);
-//         res.status(500).send('Error deleting todo:');
-//     }
-// });
 
 module.exports = router;
