@@ -127,9 +127,12 @@ After I had already added some of my own text to the website, I remembered that 
 The timestamp is another case that required a lot of research and some copying and pasting. I learned how a database can have a current timestamp column and implemented that, but I had a hard time formatting it the way I wanted. I turned to AI for help and copied some code to help with the formatting. The comments in comments.js indicate where I copied the code for the date object and formatted it.  
 
 # Edge Cases
--What happens if the server/API is unreachable? I updated error.pug, the error handler in app.js and the error messages in index.js so that the page should display a message to let the user know what went wrong. The page still displays the header and nav so the user knows they are still on the same website.  
+-What happens if the server/API is unreachable? I updated error.pug, the error handler in app.js and the error messages in index.js so that the page should display a message to let the user know what went wrong. The page still displays the header and nav so the user knows they are still on the same website.
+
 -What happens if a user submits a comment with only whitespace? The whitespace is trimmed and then an alert pops up telling them to enter text and then refreshes the page. This is not my ideal solution but it seemed like the most simple one. I would prefer for the alert to pop up right next to the text box that has only whitespace and then go away once the user has typed correctly. I don't want to refresh the page or make them retype everything. For my next project, I will spend some time on that. However, other then to check for edge cases, it seems unlikely that a user would type only whitespace.  
+
 -What happens if a user submits extremely long input (e.g., 10,000 characters)? They cannot do that because the varchar limit for comments is 1000 characters. 1000 characters is about 150-200 words and that seemed reasonable to me.  
+
 -What happens if the user rapidly double-clicks the submit button? The comment only submits once and then error messages pop up indicating that the user cannot click submit if there are empty fields.  
 
 
@@ -148,11 +151,11 @@ All other code came from the existing template or was written or edited by me.
 I referenced the zyBooks often https://learn.zybooks.com/zybook/BOISESTATECS208PanterFall2026/ as well as seraching for the answer to my questions on Google.  
 
 Sites referenced by Google Gemini to answer my various queries:  
--https://developer.mozilla.org/en-US/ 
--https://expressjs.com/
--https://stackoverflow.com/
--https://bootstrap.build/guides/
--https://www.geeksforgeeks.org/css/
+-https://developer.mozilla.org/en-US/   
+-https://expressjs.com/  
+-https://stackoverflow.com/  
+-https://bootstrap.build/guides/  
+-https://www.geeksforgeeks.org/css/  
 
 
 
