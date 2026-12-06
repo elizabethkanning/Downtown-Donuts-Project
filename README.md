@@ -1,7 +1,7 @@
 # CS208 Full Stack Final Project
--Name: Elizabeth Kanning
--Class: CS208
--Term: Fall 2026
+#### Name: Elizabeth Kanning
+#### Class: CS208
+#### Term: Fall 2026
 
 This is a full-stack application for CS208, built with Node.js, Express, and
 MariaDB (MySQL). It is a sample website for a donut shop. This website has three static pages: a landing page, an about page, a menu page. The fourth page, the comments page, is dynamically updated whenever the user enters a comment. Only the 10 most recent comments render and the user needs to select 'load more comments' to view more comments.
