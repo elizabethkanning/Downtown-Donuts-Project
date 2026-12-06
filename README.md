@@ -151,11 +151,11 @@ All other code came from the existing template or was written or edited by me.
 I referenced the zyBooks often https://learn.zybooks.com/zybook/BOISESTATECS208PanterFall2026/ as well as seraching for the answer to my questions on Google.  
 
 Sites referenced by Google Gemini to answer my various queries:  
--https://developer.mozilla.org/en-US/   
--https://expressjs.com/  
--https://stackoverflow.com/  
--https://bootstrap.build/guides/  
--https://www.geeksforgeeks.org/css/  
+https://developer.mozilla.org/en-US/   
+https://expressjs.com/  
+https://stackoverflow.com/  
+https://bootstrap.build/guides/  
+https://www.geeksforgeeks.org/css/  
 
 
 
