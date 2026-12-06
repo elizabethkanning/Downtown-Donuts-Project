@@ -1,6 +1,8 @@
+/* I copied this entire js file from Gemini */
 const list = document.getElementById('comments-list');
 const btn = document.getElementById('load-more-btn');
 
+/* Adds more comments after the user clicks 'Load more comments' */
 if (list && btn) {
   btn.addEventListener('click', async () => {
     btn.disabled = true;
@@ -33,6 +35,7 @@ if (list && btn) {
         authorSpan.textContent = `- ${val.firstName.trim()}`;
         authorP.appendChild(authorSpan);
 
+        /* Formats the date for the timestamp */
         const date = new Date(val.postedAt);
         const localDateTime = date.toLocaleString('en-US', {
           month: 'long',

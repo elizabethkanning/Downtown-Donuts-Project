@@ -1,13 +1,17 @@
 # CS208 Full Stack Final Project
+-Name: Elizabeth Kanning
+-Class: CS208
+-Term: Fall 2026
 
 This is a full-stack application for CS208, built with Node.js, Express, and
-MariaDB (MySQL). It serves as a template for developing web applications using
-modern JavaScript practices. Please read the following instructions carefully
-because some of the setup only needs to be done once. If you are experiencing
-problems, please refer to the troubleshooting section before requesting
-assistance or rerunning the setup scripts.
+MariaDB (MySQL). It is a sample website for a donut shop. This website has three static pages: a landing page, an about page, a menu page. The fourth page, the comments page, is dynamically updated whenever the user enters a comment. Only the 10 most recent comments render and the user needs to select 'load more comments' to view more comments.
 
-# Database Setup
+
+# Setup Instructions
+
+Please read the following instructions carefully
+because some of the setup only needs to be done once. If you are experiencing
+problems, please refer to the troubleshooting section below.
 
 To set up the database, run the `install_db.sh` script. This script will install
 MariaDB and start the server running. You only need to run this script once per
@@ -37,12 +41,6 @@ sudo mysql -u root -p < ./setup_scripts/create_demo_table.sql
 
 Refer to the create_demo_table.sql file for details about the table and its fields.
 
-
-Optional: Check to make sure the tables were created correctly
-```bash
-mysql -u root -p -e 'show databases;'
-```
-
 # Node.js Setup
 
 Run the following commands to set up the project:
@@ -53,15 +51,6 @@ npm start
 ```
 
 # Troubleshooting
-
-## Database User and Password
-
-If you are having issues connecting to the database, ensure that you have set
-the correct user and password in the `db.js` file. If you have set up a
-different user and password, you will need to update the' db.js' file
-accordingly. If you have used all the setup scripts out of the box you should
-not have to change anything.
-
 
 ## Make sure the Database is installed and Running
 
@@ -123,45 +112,48 @@ Follow these steps to delete your Codespace:
 4. Confirm the deletion.
 5. Create a new Codespace from the same repository and try again!
 
-## Setup Instructions
 
-## Design Decisions
+# Design Decisions
 I had the newest comment at the top of the page by ordering by id in descending order. That way if someone adds a new comment, theirs shows up at the top of the list.
 
-At the moment, the comments can only be edited or deleted using sql and the command line. I intentionally left it this way because 
+At the moment, the comments can only be edited or deleted using sql and the command line. I intentionally left it this way because a customer of a donut shop should not be able to detlete or edit comments on the website. Only the website administrator should be able to do that.  
 
-## Edge Cases
+As far as the visual design of the website, I wanted to only design something that I could write by hand. I looked up various CSS elements, but I wrote and adjusted all the code by hand. It was a little more time-consuming but I learned a lot about styling. The next time I start a project like this, I will have a much better idea of how to organize everything into containers from the very beginning.  
 
-Have I addressed?
--timezone
--user cannot edit or delete comments and neither can the website owner without altering the database directly
--entering blank things on the form- this addresssed in the form by having the required attribute and it is also addressed in the db by having not null. 
--error messages need to be fancier I think.
--mobile friendly
--accessiblity
--What happens if the server/API is unreachable? (The UI should display a friendly message, not break.)
--What happens if a user submits a comment with only whitespace? An alert pops up telling them to enter text and then refreshes the page. This is not my ideal thing, I would prefer for the alert to pop up right next to the text box that has only whitespace and then go away once the user has typed correctly. I don't want to refresh the page or make them retype everything.
--What happens if a user submits extremely long input (e.g., 10,000 characters)? they cant because i did a varchar limit of 1000 characters. That seemed reasonable to me.
--What happens if the user rapidly double-clicks the submit button? - so far, nothing bad happens, the comment only posts once.
+To make the website mobile friendly, I added a media query to styles.css that stacks all the containers vertically so that the user simply scrolls down through all the webpage elements.  
 
+After I had already added some of my own text to the website, I remembered that we are allowed to use Lorem Ipsum placeholder content. I decided to keep what I had already written and expland on it a little as my own creative writing project. I understand that the point of the project is not to advertise for Downtown Donuts, but I still had fun.
 
+The timestamp is another case that required a lot of research and some copying and pasting. I learned how a database can have a current timestamp column and implemented that, but I had a hard time formatting it the way I wanted. I turned to AI for help and copied some code to help with the formatting. The comments in comments.js indicate where I copied the code for the date object and formatted it.
+
+# Edge Cases
+-What happens if the server/API is unreachable? I updated error.pug, the error handler in app.js and the error messages in index.js so that the page should display a message to let the user know what went wrong. The page still displays the header and nav so the user knows they are still on the same website.
+-What happens if a user submits a comment with only whitespace? The whitespace is trimmed and then an alert pops up telling them to enter text and then refreshes the page. This is not my ideal solution but it seemed like the most simple one. I would prefer for the alert to pop up right next to the text box that has only whitespace and then go away once the user has typed correctly. I don't want to refresh the page or make them retype everything. For my next project, I will spend some time on that. However, other then to check for edge cases, it seems unlikely that a user would type only whitespace.
+-What happens if a user submits extremely long input (e.g., 10,000 characters)? They cannot do that because the varchar limit for comments is 1000 characters. 1000 characters is about 150-200 words and that seemed reasonable to me.
+-What happens if the user rapidly double-clicks the submit button? The comment only submits once and then error messages pop up indicating that the user cannot click submit if there are empty fields.
 
 
+# Challenges and Learnings
 
-## Challenges and Learnings
+I had to try a few different methods to get the timestamp formatted the way I wanted it. I learned that if I adjusted the formatting in a js file, then it would cause a reference error because the pug has already rendered before the browser can see the <script> and execute the javascript. The simple solution was to include the javascript directly in the pug file. If were to try again, I think it would be better to change this in the routes so that the date is already formatted when the pug is rendered. I also left the date formatted in my local timezone, but I think that if someone used this app in a different part of the world, I would like for it to format in their local timezone, not US/Boise. I have decided not to worry about this for now because I assume Downtown Donuts is mostly interested in local visitors.  
 
-I had to try a few different methods to get the timestamp formatted the way I wanted it. I learned that if I adjusted the formatting in a js file, then it would cause a reference error because the pug has already rendered before the browser can see the <script> and execute the javascript. The simple solution was to include the javascript directly in the pug file. If I have more time, I think it would be better to change this in the routes so that the date is already formatted when the pug is rendered. I also left it formatted in my local timezone, but I think that if someone used this app in a different part of the world, I would like for it to format in their local timezone, not US/Boise. I have decided not to worry about this for now because I assume Downtown Donuts is mostly interested in local visitors.  
+CSS styling was a great learning opportunity. I focused on the desktop/tablet appearance and it seems to me that focusing on the mobile version first and then having a media query that readjusts everything for the desktop might be then easier way to do this. I think this project gave me the opportunity to finally start understanding the difference between `display: grid` and `display: flex`. I learned what a media query is for the first time and that was exciting as well.  
 
-CSS styling was a great learning opportunity. Unfortunately, I focused on the desktop/tablet appearance and it seems to me that focusing on the mobile version first and then having a media query that readjusts everything for the desktop might be then easier way to do this.
+Getting the comments to only display 10 at a time and adding a button to load more was the part of the project where I truly gave in an asked AI for help. I made sure to read through all the code and made sure I understood it before copying and pasting. The comments in the code indicate the sections pasted from Google Gemini.
 
 ## Citations
+Refer to the inline comments to see which code was generated by Google Gemini. This includes one or two lines of code in the error handler, the date object for formatting the timestamp, and the "load more comments" functionality.
 
-Not 100% sure how to cite
--used google gemini for pagination.
+All other code came from the existing template or was written or edited by me. 
+I referenced the zyBooks often https://learn.zybooks.com/zybook/BOISESTATECS208PanterFall2026/ as well as seraching for the answer to my questions on Google.
 
-- Running the example project is documented [here](docs/example_project.md)
-- An example README is provided [here](docs/README_example.md)
+Sites referenced by Google Gemini to answer my various queries:
+https://developer.mozilla.org/en-US/ 
+https://expressjs.com/
+https://stackoverflow.com/
+https://bootstrap.build/guides/
+https://www.geeksforgeeks.org/css/
 
-## To do
--mobile friendly
+
+
 
